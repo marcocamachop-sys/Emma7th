@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Cumpleaños #7 de Emma Katalina! - La Playa Turquesa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito for warm, playful, legible typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(180deg, #06b6d4 0%, #22d3ee 28%, #ecfeff 58%, #fef3c7 85%, #fde68a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Floating Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        @keyframes pulseSun {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.75)); }
+            50% { transform: scale(1.07); filter: drop-shadow(0 0 24px rgba(251, 191, 36, 0.95)); }
+        }
+
+        @keyframes waveSlide {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(-24px); }
+            100% { transform: translateX(0); }
+        }
+
+        .animate-float {
+            animation: floatSlow 4.2s ease-in-out infinite;
+        }
+
+        .animate-float-delayed {
+            animation: floatSlow 4.8s ease-in-out 1.4s infinite;
+        }
+
+        .animate-sun {
+            animation: pulseSun 5s ease-in-out infinite;
+        }
+
+        .animate-wave {
+            animation: waveSlide 7s ease-in-out infinite;
+        }
+
+        /* Music Equalizer Animation */
+        @keyframes eqBar {
+            0%, 100% { height: 4px; }
+            50% { height: 16px; }
+        }
+        .eq-bar {
+            width: 3px;
+            background-color: #fbbf24;
+            border-radius: 9999px;
+            height: 4px;
+            transition: height 0.2s ease;
+        }
+        .music-playing .eq-bar:nth-child(1) { animation: eqBar 0.7s ease-in-out infinite; }
+        .music-playing .eq-bar:nth-child(2) { animation: eqBar 0.5s ease-in-out 0.15s infinite; }
+        .music-playing .eq-bar:nth-child(3) { animation: eqBar 0.8s ease-in-out 0.3s infinite; }
+        .music-playing .eq-bar:nth-child(4) { animation: eqBar 0.6s ease-in-out 0.1s infinite; }
+
+        /* Frosted Tropical Card */
+        .beach-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 3px solid #ffffff;
+            box-shadow: 0 22px 45px -15px rgba(8, 145, 178, 0.35);
+        }
+
+        /* Polaroid Scrapbook Styling */
+        .polaroid {
+            background: #ffffff;
+            padding: 10px 10px 16px 10px;
+            box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.14);
+            border: 1px solid #f1f5f9;
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+        }
+
+        .polaroid:hover {
+            transform: translateY(-4px) rotate(0deg) scale(1.02) !important;
+            box-shadow: 0 16px 28px -8px rgba(6, 182, 212, 0.28);
+            z-index: 20;
+        }
+
+        .tilt-left { transform: rotate(-1.6deg); }
+        .tilt-right { transform: rotate(1.6deg); }
+        .tilt-slight-left { transform: rotate(-0.8deg); }
+        .tilt-slight-right { transform: rotate(0.9deg); }
+
+        /* Decorative Washi Tape Strip on Polaroids */
+        .washi-tape {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 68px;
+            height: 20px;
+            background: rgba(253, 224, 71, 0.72);
+            border-left: 1px dashed rgba(217, 119, 6, 0.35);
+            border-right: 1px dashed rgba(217, 119, 6, 0.35);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .photo-frame {
+            cursor: zoom-in;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-cyan-200 selection:text-cyan-950 pb-24">
+
+    <!-- Welcome Tap-to-Open Music Splash Overlay (Ensures mobile browser audio unlock) -->
+    <div id="welcomeMusicOverlay" class="fixed inset-0 z-50 bg-gradient-to-br from-cyan-600/95 via-teal-500/95 to-emerald-500/95 backdrop-blur-md flex items-center justify-center p-5 text-center transition-opacity duration-500">
+        <div class="bg-white/95 rounded-[2rem] p-6 sm:p-8 max-w-sm w-full shadow-2xl border-4 border-amber-200 space-y-5 relative overflow-hidden">
+            <div class="text-5xl animate-bounce">🎂🏖️🎶</div>
+            <div class="space-y-1.5">
+                <span class="inline-block bg-amber-100 text-amber-800 font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full">
+                    ¡Estás Invitado!
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-cyan-900">
+                    Cumple #7 de Emma Katalina
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600">
+                    Sábado 28 de noviembre • La Playa Turquesa 🌊
+                </p>
+            </div>
+            <div class="space-y-2.5 pt-1">
+                <button type="button" onclick="enterInvitation(true)" class="w-full inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 hover:from-amber-500 hover:to-pink-600 text-white font-display font-bold text-base sm:text-lg py-3.5 px-5 rounded-2xl shadow-lg shadow-orange-500/30 transform transition active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-music"></i>
+                    <span>Abrir Invitación con Música 🎶</span>
+                </button>
+                <button type="button" onclick="enterInvitation(false)" class="w-full text-xs font-bold text-slate-500 hover:text-cyan-700 py-1.5 transition cursor-pointer">
+                    Entrar en silencio
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden YouTube Audio Container -->
+    <div class="fixed -left-[9999px] -top-[9999px] w-1 h-1 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div id="ytMusicPlayer"></div>
+    </div>
+
+    <!-- Main Wrapper -->
+    <div class="relative w-full max-w-xl mx-auto pt-4 px-3 sm:px-4">
+        
+        <!-- Decorative Sky Elements -->
+        <div class="absolute top-3 right-4 text-amber-300 text-5xl sm:text-6xl animate-sun pointer-events-none select-none z-0">
+            <i class="fa-solid fa-sun"></i>
+        </div>
+        <div class="absolute top-4 left-3 text-4xl sm:text-5xl animate-float pointer-events-none select-none z-0">
+            🎈
+        </div>
+        <div class="absolute top-12 left-14 text-2xl sm:text-3xl animate-float-delayed pointer-events-none select-none z-0">
+            🐚
+        </div>
+
+        <!-- Main Invitation Card -->
+        <main class="relative z-10 beach-card rounded-[2rem] overflow-hidden mt-5">
+            
+            <!-- HERO BANNER -->
+            <header class="relative bg-gradient-to-br from-cyan-500 via-teal-400 to-emerald-400 text-white pt-8 pb-12 px-5 sm:px-8 text-center overflow-hidden">
+                <div class="inline-flex items-center gap-2 bg-white/25 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase mb-3 shadow-sm">
+                    <span>🏖️ Fiesta Playera</span>
+                    <span>•</span>
+                    <span>¡Cumple #7! 🎂</span>
+                </div>
+
+                <h1 class="font-display text-2xl sm:text-4xl font-bold leading-tight drop-shadow-md">
+                    ¡Hola! Estás invitado al cumpleaños #7 de
+                    <span class="block text-amber-200 text-4xl sm:text-5xl mt-1.5 tracking-wide drop-shadow">
+                        EMMA KATALINA 🥳🎉
+                    </span>
+                </h1>
+
+                <p class="mt-3 text-cyan-50 font-semibold text-sm sm:text-lg max-w-md mx-auto">
+                    ¡Celebremos juntos sus 7 añitos con sol, arena, piscina y mucha alegría! 🌊☀️
+                </p>
+
+                <!-- Animated Ocean Wave SVG Divider -->
+                <div class="absolute bottom-0 left-0 w-[120%] -ml-[10%] overflow-hidden leading-none pointer-events-none">
+                    <svg class="relative block w-full h-8 sm:h-10 animate-wave" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,119.93,192.39,105.7,236.4,95.53,277.4,64.61,321.39,56.44Z" fill="#ffffff" fill-opacity="0.96"></path>
+                    </svg>
+                </div>
+            </header>
+
+            <!-- BODY CONTENT -->
+            <div class="px-4 sm:px-7 pt-4 pb-8 space-y-7">
+
+                <!-- ========================================================= -->
+                <!-- 7-PHOTO GALLERY / SCRAPBOOK ("7 Fotos para sus 7 Añitos") -->
+                <!-- ========================================================= -->
+                <section aria-label="Galería de 7 fotos de Emma Katalina" class="space-y-4">
+                    <div class="text-center">
+                        <span class="inline-block bg-amber-100 text-amber-800 font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-1">
+                            ✨ Recuerdos Especiales ✨
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-cyan-900">
+                            7 Fotos para sus 7 Añitos 📸💖
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                            Toca cada foto para verla en tamaño completo 🔍✨
+                        </p>
+                    </div>
+
+                    <!-- SLOT 1: Main Featured Hero Polaroid (7 Añitos) -->
+                    <div class="flex justify-center pt-2">
+                        <div class="polaroid tilt-slight-left rounded-2xl w-full max-w-[320px] relative">
+                            <div class="washi-tape"></div>
+                            <!-- Gold Crown & #7 Badge -->
+                            <div class="absolute -top-4 -right-3 w-12 h-12 rounded-full bg-gradient-to-tr from-pink-500 via-rose-500 to-amber-400 text-white font-display font-bold text-xl flex items-center justify-center shadow-lg border-2 border-white z-20">
+                                7🎂
+                            </div>
+                            <div class="absolute -top-3 -left-3 text-2xl select-none z-20 drop-shadow">
+                                👑
+                            </div>
+                            <div class="absolute bottom-11 -right-2.5 text-2xl select-none z-20 drop-shadow">
+                                🌸
+                            </div>
+
+                            <!-- Photo Clickable Area (Index 0 -> 1.jpg) -->
+                            <div onclick="openLightbox(0)" id="slotBox-0" class="photo-frame relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-amber-50 border-2 border-solid border-amber-200 flex items-center justify-center group">
+                                <img id="slotImg-0" src="1.jpg" alt="Emma Katalina - ¡Mis 7 añitos!" class="w-full h-full object-cover object-[48%_28%] transition-transform duration-300 group-hover:scale-105">
+                            </div>
+
+                            <!-- Permanent Caption -->
+                            <div class="mt-2.5 text-center">
+                                <p id="slotCaption-0" class="font-display font-bold text-slate-800 text-base sm:text-lg px-2 py-0.5">
+                                    ¡Mis 7 añitos! 👑✨🎂
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SLOTS 2 TO 7: 6-Photo Scrapbook Grid (Emotions & Values) -->
+                    <div id="scrapbookGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-4 pt-3">
+                        <!-- Slots 2..7 (indices 1 to 6) rendered dynamically via JS -->
+                    </div>
+                </section>
+
+                <!-- ========================================================= -->
+                <!-- EVENT DETAILS (Fecha, Hora, Lugar + Google Maps)          -->
+                <!-- ========================================================= -->
+                <section aria-label="Detalles del evento" class="bg-gradient-to-br from-cyan-50 via-teal-50 to-sky-50 rounded-2xl p-4 sm:p-5 border-2 border-cyan-100 space-y-4 shadow-sm">
+                    <h2 class="font-display font-bold text-xl text-cyan-900 flex items-center gap-2">
+                        <span>🌴</span>
+                        <span>¿Cuándo y dónde será la fiesta?</span>
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Fecha -->
+                        <div class="flex items-center gap-3 bg-white/90 p-3.5 rounded-xl border border-cyan-100">
+                            <div class="w-11 h-11 rounded-xl bg-cyan-500 text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
+                                <i class="fa-regular fa-calendar-check"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-700">Fecha</p>
+                                <p class="font-display font-bold text-base sm:text-lg text-slate-800">Sábado 28 de noviembre 🗓️</p>
+                            </div>
+                        </div>
+
+                        <!-- Hora -->
+                        <div class="flex items-center gap-3 bg-white/90 p-3.5 rounded-xl border border-amber-100">
+                            <div class="w-11 h-11 rounded-xl bg-amber-400 text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">Hora</p>
+                                <p class="font-display font-bold text-base sm:text-lg text-slate-800">10:00 AM ⏰☀️</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lugar + Google Maps -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/95 p-4 rounded-xl border border-teal-200">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-teal-500 text-white flex items-center justify-center text-2xl shrink-0 shadow-sm">
+                                <i class="fa-solid fa-umbrella-beach"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">Lugar del evento</p>
+                                <p class="font-display font-bold text-lg sm:text-xl text-slate-800">La Playa Turquesa 🏖️🌊</p>
+                            </div>
+                        </div>
+
+                        <a href="https://maps.app.goo.gl/AXnQvh8nxccVSZkj7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-md shadow-teal-500/20 transition transform active:scale-95 shrink-0">
+                            <i class="fa-solid fa-location-dot text-amber-300 text-base"></i>
+                            <span>Abrir en Google Maps</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80"></i>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- ========================================================= -->
+                <!-- WHAT'S INCLUDED ("La invitación incluye")                 -->
+                <!-- ========================================================= -->
+                <section aria-label="La invitación incluye" class="bg-amber-50/95 rounded-2xl p-5 border-2 border-amber-200/80 space-y-3.5">
+                    <h2 class="font-display font-bold text-xl text-amber-900 flex items-center gap-2">
+                        <span>✅</span>
+                        <span>La invitación incluye:</span>
+                    </h2>
+
+                    <div class="space-y-3 text-sm sm:text-base">
+                        <div class="flex items-start gap-3.5 bg-white p-3.5 rounded-xl border border-amber-100 shadow-sm">
+                            <span class="text-2xl leading-none mt-0.5">🎟️</span>
+                            <div>
+                                <p class="font-bold text-slate-800">Entrada para ti y un acompañante</p>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                                    La entrada es libre hasta los <strong>11 años</strong>; si tienes <strong>12 años</strong> por favor avísanos 🙂‍↕️.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5 bg-white p-3.5 rounded-xl border border-amber-100 shadow-sm">
+                            <span class="text-2xl leading-none mt-0.5">🥪</span>
+                            <div>
+                                <p class="font-bold text-slate-800">Refrigerio para 2 personas 🧃😋</p>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                                    Debemos solicitar nuestro pedido con anticipación, por favor confírmanos tu asistencia para organizarnos y pasarla muy bien juntos 😉🤗.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================= -->
+                <!-- CHECKLIST ("¡No olvides llevar!")                         -->
+                <!-- ========================================================= -->
+                <section aria-label="Qué llevar" class="bg-rose-50/90 rounded-2xl p-5 border-2 border-rose-200/90 space-y-3.5">
+                    <h2 class="font-display font-bold text-xl text-rose-800 flex items-center gap-2">
+                        <span>🔴</span>
+                        <span>¡No olvides llevar!</span>
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                        <!-- Swimwear -->
+                        <div class="bg-white p-3.5 rounded-xl border border-rose-100 shadow-sm flex items-start gap-3">
+                            <span class="text-2xl shrink-0">🏊</span>
+                            <div>
+                                <p class="font-bold text-slate-800">Ropa de agua</p>
+                                <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">
+                                    Traje de baño, toalla y muda de ropa.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Sun Protection -->
+                        <div class="bg-white p-3.5 rounded-xl border border-rose-100 shadow-sm flex items-start gap-3">
+                            <span class="text-2xl shrink-0">👒</span>
+                            <div>
+                                <p class="font-bold text-slate-800">Protección contra el sol</p>
+                                <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">
+                                    Sombrero, camisa manga larga y protector solar (¡el sol se siente fuerte y nos cuidamos!).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Sand Warning -->
+                        <div class="bg-white p-3.5 rounded-xl border border-rose-100 shadow-sm flex items-start gap-3">
+                            <span class="text-2xl shrink-0">🩴</span>
+                            <div>
+                                <p class="font-bold text-slate-800">¡Habrá arena!</p>
+                                <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">
+                                    Tenlo en cuenta para tu calzado y comodidad.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- ID Card -->
+                        <div class="bg-white p-3.5 rounded-xl border border-rose-100 shadow-sm flex items-start gap-3">
+                            <span class="text-2xl shrink-0">🪪</span>
+                            <div>
+                                <p class="font-bold text-slate-800">Carnet de identidad</p>
+                                <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">
+                                    Indispensable si tienes 11 años para el ingreso libre.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================= -->
+                <!-- IMPORTANT ENTRY NOTE                                      -->
+                <!-- ========================================================= -->
+                <section aria-label="Nota importante" class="bg-sky-50 border-l-4 border-sky-500 rounded-r-2xl p-4 text-sm text-sky-950 shadow-sm">
+                    <p class="font-display font-bold text-base flex items-center gap-1.5 text-sky-800 mb-1">
+                        <span>⚠️</span>
+                        <span>NOTA IMPORTANTE:</span>
+                    </p>
+                    <p class="leading-relaxed">
+                        Habrá alguien esperando en la puerta a la hora indicada o, en cuanto llegues, puedes llamar al 
+                        <a href="tel:79725381" class="font-extrabold text-sky-700 underline decoration-sky-400 hover:text-sky-900">79725381</a> 
+                        para coordinar la entrega de las entradas.
+                    </p>
+                </section>
+
+                <!-- ========================================================= -->
+                <!-- INTERACTIVE WHATSAPP RSVP SECTION                         -->
+                <!-- ========================================================= -->
+                <section aria-label="Confirmar asistencia" class="bg-gradient-to-b from-emerald-50 to-teal-50/70 rounded-2xl p-5 border-2 border-emerald-200 space-y-4">
+                    <div class="text-center space-y-1">
+                        <h2 class="font-display font-bold text-2xl text-emerald-900">
+                            ¡Confirma tu Asistencia! 🫵🫰
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-600">
+                            Completa estos datos rápidos para enviar tu confirmación por WhatsApp al <strong>79725381</strong>:
+                        </p>
+                    </div>
+
+                    <!-- Interactive Guest RSVP Form -->
+                    <div class="space-y-3 text-left bg-white/90 p-4 rounded-xl border border-emerald-100">
+                        <div>
+                            <label for="guestNameInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">
+                                Tu nombre (o familia):
+                            </label>
+                            <input type="text" id="guestNameInput" placeholder="Ej. Sofía Martínez" oninput="updateWhatsAppLink()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="companionSelect" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">
+                                    Asistencia:
+                                </label>
+                                <select id="companionSelect" onchange="updateWhatsAppLink()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                                    <option value="iremos 2 personas (yo y mi acompañante)">Iremos 2 personas (con acompañante)</option>
+                                    <option value="iré 1 persona">Iré solo/a (1 persona)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="ageNoticeSelect" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">
+                                    Aviso de edad (entradas):
+                                </label>
+                                <select id="ageNoticeSelect" onchange="updateWhatsAppLink()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                                    <option value="">Menor de 11 años / Adulto</option>
+                                    <option value=" (Aviso: tiene 11 años y llevará su carnet)">Tiene 11 años (llevará carnet)</option>
+                                    <option value=" (Aviso importante: tiene 12 años)">Tiene 12 años (aviso previo)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Primary WhatsApp RSVP Button -->
+                    <a id="whatsappRsvpBtn" 
+                       href="https://wa.me/59179725381?text=%C2%A1Hola!%20%F0%9F%A5%B3%20Confirmo%20mi%20asistencia%20al%20cumplea%C3%B1os%20%237%20de%20Emma%20Katalina%20el%20s%C3%A1bado%2028%20de%20noviembre%20en%20La%20Playa%20Turquesa.%20Confirmamos%20que%20iremos%202%20personas%20(yo%20y%20mi%20acompa%C3%B1ante).%20%C2%A1Nos%20vemos%20all%C3%A1!%20%F0%9F%8F%96%EF%B8%8F%F0%9F%8E%82" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="w-full inline-flex items-center justify-center gap-3 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-display font-bold text-base sm:text-lg py-4 px-5 rounded-2xl shadow-lg shadow-emerald-500/30 transform transition active:scale-95">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span>Confirmar por WhatsApp (79725381)</span>
+                    </a>
+
+                    <!-- Copy Phone Number & Copy Maps Link Utility Buttons -->
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <button type="button" onclick="copyText('79725381', '¡Número 79725381 copiado! 📋')" class="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold text-xs py-2.5 px-4 rounded-xl shadow-xs transition cursor-pointer">
+                            <i class="fa-regular fa-copy text-emerald-600"></i>
+                            <span>Copiar número: 79725381</span>
+                        </button>
+                        <button type="button" onclick="copyText('https://maps.app.goo.gl/AXnQvh8nxccVSZkj7', '¡Enlace de Google Maps copiado! 📍')" class="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold text-xs py-2.5 px-4 rounded-xl shadow-xs transition cursor-pointer">
+                            <i class="fa-solid fa-map-pin text-teal-600"></i>
+                            <span>Copiar link de Maps</span>
+                        </button>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Festive Footer -->
+            <footer class="bg-gradient-to-r from-amber-100 via-orange-100 to-amber-100 py-5 px-6 text-center border-t border-amber-200">
+                <p class="font-display font-bold text-amber-900 text-base sm:text-lg">
+                    ¡Te esperamos para celebrar los 7 añitos de Emma Katalina! 💖🎂🎉
+                </p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Full-Size Photo Lightbox Modal -->
+    <div id="photoLightbox" onclick="closeLightbox(event)" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="relative max-w-md w-full bg-white rounded-3xl p-3 pb-5 shadow-2xl border-2 border-amber-200 text-center" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeLightbox()" class="absolute -top-3.5 -right-3.5 w-10 h-10 rounded-full bg-rose-500 hover:bg-rose-600 text-white font-bold shadow-lg flex items-center justify-center cursor-pointer transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="w-full max-h-[72vh] overflow-hidden rounded-2xl bg-slate-100 flex items-center justify-center">
+                <img id="lightboxImg" src="" alt="Emma Katalina" class="w-full h-auto max-h-[72vh] object-contain">
+            </div>
+            <p id="lightboxCaption" class="font-display font-bold text-lg text-slate-800 mt-3"></p>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastNotification" class="fixed bottom-20 left-1/2 -translate-x-1/2 bg-slate-900/95 text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-full shadow-xl flex items-center gap-2.5 opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastMessage">¡Listo!</span>
+    </div>
+
+    <!-- Floating Compact Music Player Bar -->
+    <div id="floatingMusicBar" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-md bg-cyan-950/90 backdrop-blur-md text-white px-4 py-2.5 rounded-full shadow-2xl border border-cyan-400/40 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <!-- Animated Equalizer -->
+            <div id="musicEq" class="flex items-end gap-1 h-4 w-5 shrink-0 justify-center">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+            </div>
+            <div class="truncate">
+                <p class="font-display font-bold text-xs sm:text-sm text-amber-300 truncate">
+                    🎵 Música de Fiesta • Emma Katalina
+                </p>
+                <p id="musicStatusText" class="text-[10px] text-cyan-200 truncate">
+                    Toca Play para escuchar la canción
+                </p>
+            </div>
+        </div>
+
+        <button type="button" id="musicToggleBtn" onclick="toggleBackgroundMusic()" aria-label="Reproducir o pausar música" class="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full bg-gradient-to-tr from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-950 font-display font-bold text-xs shadow-md shrink-0 transition transform active:scale-95 cursor-pointer">
+            <i id="musicToggleIcon" class="fa-solid fa-play text-xs"></i>
+            <span id="musicToggleLabel">Play</span>
+        </button>
+    </div>
+
+    <script>
+        // =====================================================================
+        // YOUTUBE IFRAME PLAYER API SETUP (Video ID: fWbSAe90Ttc)
+        // =====================================================================
+        let ytPlayer = null;
+        let isYtReady = false;
+        let isMusicPlaying = false;
+        let pendingAutoPlay = false;
+
+        // Load YouTube IFrame API asynchronously
+        const ytScriptTag = document.createElement('script');
+        ytScriptTag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(ytScriptTag);
+
+        function onYouTubeIframeAPIReady() {
+            ytPlayer = new YT.Player('ytMusicPlayer', {
+                height: '1',
+                width: '1',
+                videoId: 'fWbSAe90Ttc',
+                playerVars: {
+                    autoplay: 0,
+                    controls: 0,
+                    loop: 1,
+                    playlist: 'fWbSAe90Ttc',
+                    playsinline: 1,
+                    rel: 0
+                },
+                events: {
+                    onReady: function(event) {
+                        isYtReady = true;
+                        event.target.setVolume(85);
+                        if (pendingAutoPlay) {
+                            event.target.playVideo();
+                            pendingAutoPlay = false;
+                        }
+                    },
+                    onStateChange: function(event) {
+                        if (event.data === YT.PlayerState.PLAYING) {
+                            updateMusicUI(true);
+                        } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+                            updateMusicUI(false);
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateMusicUI(playing) {
+            isMusicPlaying = playing;
+            const eq = document.getElementById('musicEq');
+            const icon = document.getElementById('musicToggleIcon');
+            const label = document.getElementById('musicToggleLabel');
+            const status = document.getElementById('musicStatusText');
+
+            if (playing) {
+                eq.classList.add('music-playing');
+                icon.className = 'fa-solid fa-pause text-xs';
+                label.textContent = 'Pausar';
+                status.textContent = 'Sonando ahora... 🎶🎉';
+            } else {
+                eq.classList.remove('music-playing');
+                icon.className = 'fa-solid fa-play text-xs';
+                label.textContent = 'Play';
+                status.textContent = 'Música en pausa';
+            }
+        }
+
+        function toggleBackgroundMusic() {
+            if (!isYtReady || !ytPlayer) {
+                pendingAutoPlay = true;
+                showToast('Cargando música... 🎵');
+                return;
+            }
+            if (isMusicPlaying) {
+                ytPlayer.pauseVideo();
+            } else {
+                ytPlayer.playVideo();
+            }
+        }
+
+        function enterInvitation(withMusic) {
+            const overlay = document.getElementById('welcomeMusicOverlay');
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 500);
+
+            if (withMusic) {
+                if (isYtReady && ytPlayer) {
+                    ytPlayer.playVideo();
+                } else {
+                    pendingAutoPlay = true;
+                }
+            }
+
+            try {
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 65,
+                        spread: 75,
+                        origin: { y: 0.4 },
+                        colors: ['#06b6d4', '#fbbf24', '#f472b6', '#34d399']
+                    });
+                }
+            } catch (e) {
+                console.warn('Confetti skipped:', e);
+            }
+        }
+
+        // Configuration for the 6 secondary scrapbook slots (slots 2 through 7) with face-centered framing
+        const scrapbookSlotsMeta = [
+            {
+                index: 1,
+                src: '2.jpg',
+                objectPos: 'object-[50%_25%]',
+                aspectClass: 'aspect-[4/3]',
+                spanClass: 'col-span-2 sm:col-span-3',
+                badge: 'Familia',
+                cornerDecor: '🎂',
+                caption: 'Familia 💖🎂',
+                tilt: 'tilt-slight-left',
+                pillBg: 'from-pink-500 to-rose-500'
+            },
+            {
+                index: 2,
+                src: '3.jpg',
+                objectPos: 'object-[48%_22%]',
+                aspectClass: 'aspect-[3/4]',
+                spanClass: '',
+                badge: 'Feliz',
+                cornerDecor: '🏀',
+                caption: 'Feliz 😊🏀',
+                tilt: 'tilt-right',
+                pillBg: 'from-amber-400 to-orange-500'
+            },
+            {
+                index: 3,
+                src: '4.jpg',
+                objectPos: 'object-[45%_24%]',
+                aspectClass: 'aspect-[3/4]',
+                spanClass: '',
+                badge: 'Valiente',
+                cornerDecor: '📚',
+                caption: 'Valiente ✨📚',
+                tilt: 'tilt-left',
+                pillBg: 'from-cyan-500 to-blue-600'
+            },
+            {
+                index: 4,
+                src: '5.jpg',
+                objectPos: 'object-[56%_18%]',
+                aspectClass: 'aspect-[3/4]',
+                spanClass: '',
+                badge: 'Soñadora',
+                cornerDecor: '❄️',
+                caption: 'Soñadora 👑❄️',
+                tilt: 'tilt-slight-right',
+                pillBg: 'from-teal-500 to-emerald-500'
+            },
+            {
+                index: 5,
+                src: '6.jpg',
+                objectPos: 'object-[35%_42%]',
+                aspectClass: 'aspect-[3/4]',
+                spanClass: '',
+                badge: 'Alegre',
+                cornerDecor: '🌸',
+                caption: 'Alegre 🌸☀️',
+                tilt: 'tilt-left',
+                pillBg: 'from-purple-500 to-indigo-500'
+            },
+            {
+                index: 6,
+                src: '7.jpg',
+                objectPos: 'object-[55%_20%]',
+                aspectClass: 'aspect-[3/4]',
+                spanClass: '',
+                badge: 'Divertida',
+                cornerDecor: '🐢',
+                caption: 'Divertida 🐢🎉',
+                tilt: 'tilt-right',
+                pillBg: 'from-emerald-500 to-green-600'
+            }
+        ];
+
+        // Render the 6 scrapbook polaroid frames on page load
+        function renderScrapbookGrid() {
+            const grid = document.getElementById('scrapbookGrid');
+            grid.innerHTML = scrapbookSlotsMeta.map(slot => `
+                <div class="polaroid ${slot.tilt} ${slot.spanClass} rounded-2xl relative flex flex-col">
+                    <div class="washi-tape" style="width: 48px; height: 15px; top: -8px;"></div>
+
+                    <!-- Emotion / Value Pill -->
+                    <div class="absolute -top-2.5 -left-2 bg-gradient-to-r ${slot.pillBg} text-white font-display font-bold text-[11px] px-2.5 py-0.5 rounded-full shadow z-20 border border-white">
+                        #${slot.index + 1} • ${slot.badge}
+                    </div>
+
+                    <!-- Playful Emoji Corner Accent -->
+                    <div class="absolute -bottom-2 -right-1.5 text-xl select-none pointer-events-none z-20 drop-shadow-sm">
+                        ${slot.cornerDecor}
+                    </div>
+
+                    <!-- Clickable Photo Area -->
+                    <div onclick="openLightbox(${slot.index})" id="slotBox-${slot.index}" class="photo-frame relative w-full ${slot.aspectClass} rounded-xl overflow-hidden bg-amber-50 border-2 border-solid border-amber-200 flex items-center justify-center group">
+                        <img id="slotImg-${slot.index}" src="${slot.src}" alt="Emma Katalina - ${slot.badge}" class="w-full h-full object-cover ${slot.objectPos} transition-transform duration-300 group-hover:scale-105">
+                    </div>
+
+                    <!-- Permanent Caption -->
+                    <div class="mt-2 text-center">
+                        <p id="slotCaption-${slot.index}" class="font-display font-bold text-slate-700 text-xs sm:text-sm px-1.5 py-0.5">
+                            ${slot.caption}
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Lightbox Modal Functions
+        function openLightbox(slotIndex) {
+            const imgEl = document.getElementById(`slotImg-${slotIndex}`);
+            const captionEl = document.getElementById(`slotCaption-${slotIndex}`);
+            if (!imgEl || !imgEl.src) return;
+
+            document.getElementById('lightboxImg').src = imgEl.src;
+            document.getElementById('lightboxCaption').textContent = captionEl ? captionEl.textContent.trim() : '';
+            const modal = document.getElementById('photoLightbox');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('photoLightbox');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Dynamically build the WhatsApp RSVP link based on guest form fields
+        function updateWhatsAppLink() {
+            const name = document.getElementById('guestNameInput').value.trim();
+            const companion = document.getElementById('companionSelect').value;
+            const ageNotice = document.getElementById('ageNoticeSelect').value;
+
+            const greeting = name ? `¡Hola! Soy ${name}. 🥳` : '¡Hola! 🥳';
+            const message = `${greeting} Confirmo mi asistencia al cumpleaños #7 de Emma Katalina el sábado 28 de noviembre en La Playa Turquesa. Confirmamos que ${companion}${ageNotice}. ¡Nos vemos allá! 🏖️🎂`;
+
+            const whatsappBtn = document.getElementById('whatsappRsvpBtn');
+            whatsappBtn.href = `https://wa.me/59179725381?text=${encodeURIComponent(message)}`;
+        }
+
+        // Copy text utility using execCommand fallback for iframe safety
+        function copyText(textToCopy, toastText) {
+            const tempInput = document.createElement('input');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+                showToast(toastText);
+            } catch (err) {
+                showToast(textToCopy);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Toast Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2800);
+        }
+
+        // Initialize grid and celebratory confetti on load
+        window.addEventListener('load', () => {
+            renderScrapbookGrid();
+            updateWhatsAppLink();
+            try {
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 55,
+                        spread: 70,
+                        origin: { y: 0.35 },
+                        colors: ['#06b6d4', '#fbbf24', '#f472b6', '#34d399']
+                    });
+                }
+            } catch (e) {
+                console.warn('Confetti skipped:', e);
+            }
+        });
+    </script>
+</body>
+</html>
